@@ -1,5 +1,6 @@
 import { createContext, useState, useEffect } from 'react';
 import axios from 'axios';
+import API_URL from '../config/apiConfig';
 
 const AuthContext = createContext();
 
@@ -14,7 +15,7 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     const login = async (email, password, isAdmin = false) => {
-        const url = isAdmin ? 'http://localhost:5000/api/auth/admin/verify' : 'http://localhost:5000/api/auth/login';
+        const url = isAdmin ? `${API_URL}/api/auth/admin/verify` : `${API_URL}/api/auth/login`;
         // Note: Admin login flow is 2-step (OTP). This login fn handles the final step or standard user login.
         // For Admin OTP Request, we need a separate function.
 
@@ -33,7 +34,7 @@ export const AuthProvider = ({ children }) => {
 
     const requestAdminOtp = async (email) => {
         try {
-            const { data } = await axios.post('http://localhost:5000/api/auth/admin/login', { email });
+            const { data } = await axios.post(`${API_URL}/api/auth/admin/login`, { email });
             return data;
         } catch (error) {
             throw error.response?.data?.message || 'Failed to send OTP';
@@ -42,7 +43,7 @@ export const AuthProvider = ({ children }) => {
 
     const register = async (userData) => {
         try {
-            const { data } = await axios.post('http://localhost:5000/api/auth/register', userData);
+            const { data } = await axios.post(`${API_URL}/api/auth/register`, userData);
             setUser(data);
             localStorage.setItem('user', JSON.stringify(data));
         } catch (error) {

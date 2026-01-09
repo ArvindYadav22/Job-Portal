@@ -3,6 +3,7 @@ import axios from 'axios';
 import AuthContext from '../context/AuthContext';
 import { geocodeAddress } from '../config/geoapifyConfig';
 import './Dashboard.css'; // Shared dashboard CSS
+import API_URL from '../config/apiConfig';
 
 const AdminDashboard = () => {
     const { user } = useContext(AuthContext);
@@ -37,7 +38,7 @@ const AdminDashboard = () => {
         try {
             const token = JSON.parse(localStorage.getItem('user')).token;
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            const { data } = await axios.get('http://localhost:5000/api/businesses/mine', config);
+            const { data } = await axios.get(`${API_URL}/api/businesses/mine`, config);
             setBusinesses(data);
             if (data.length > 0) setNewJob({ ...newJob, businessId: data[0]._id });
         } catch (error) {
@@ -50,7 +51,7 @@ const AdminDashboard = () => {
         try {
             const token = JSON.parse(localStorage.getItem('user')).token;
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            await axios.post('http://localhost:5000/api/businesses', newBusiness, config);
+            await axios.post(`${API_URL}/api/businesses`, newBusiness, config);
             setToast({ show: true, message: 'Business Added Successfully!', type: 'success' });
             setTimeout(() => setToast({ show: false, message: '', type: '' }), 3000);
             setNewBusiness({ name: '', description: '', address: '', type: 'IT', lat: '', lng: '' });
@@ -98,7 +99,7 @@ const AdminDashboard = () => {
         try {
             const token = JSON.parse(localStorage.getItem('user')).token;
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            await axios.post('http://localhost:5000/api/jobs', newJob, config);
+            await axios.post(`${API_URL}/api/jobs`, newJob, config);
             setToast({ show: true, message: 'Job Posted Successfully!', type: 'success' });
             setTimeout(() => setToast({ show: false, message: '', type: '' }), 3000);
             setNewJob({ ...newJob, title: '', details: '', salaryRange: '' });
@@ -112,7 +113,7 @@ const AdminDashboard = () => {
         try {
             const token = JSON.parse(localStorage.getItem('user')).token;
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            const { data } = await axios.get('http://localhost:5000/api/applications/admin/all', config);
+            const { data } = await axios.get(`${API_URL}/api/applications/admin/all`, config);
             setApplicants(data);
         } catch (error) {
             console.error(error);
@@ -125,7 +126,7 @@ const AdminDashboard = () => {
         try {
             const token = JSON.parse(localStorage.getItem('user')).token;
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            const { data } = await axios.get('http://localhost:5000/api/messages', config);
+            const { data } = await axios.get(`${API_URL}/api/messages`, config);
             setMessages(data);
         } catch (error) {
             console.error(error);
@@ -136,7 +137,7 @@ const AdminDashboard = () => {
         try {
             const token = JSON.parse(localStorage.getItem('user')).token;
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            const { data } = await axios.get('http://localhost:5000/api/messages/unread/count', config);
+            const { data } = await axios.get(`${API_URL}/api/messages/unread/count`, config);
             setUnreadCount(data.count);
         } catch (error) {
             console.error(error);
@@ -147,7 +148,7 @@ const AdminDashboard = () => {
         try {
             const token = JSON.parse(localStorage.getItem('user')).token;
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            await axios.put('http://localhost:5000/api/messages/mark-read', {}, config);
+            await axios.put(`${API_URL}/api/messages/mark-read`, {}, config);
             setUnreadCount(0);
         } catch (error) {
             console.error(error);
@@ -172,7 +173,7 @@ const AdminDashboard = () => {
         try {
             const token = JSON.parse(localStorage.getItem('user')).token;
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            await axios.post('http://localhost:5000/api/messages', {
+            await axios.post(`${API_URL}/api/messages`, {
                 receiverId: selectedApplicant.userId._id,
                 receiverModel: 'User',
                 content: messageContent
@@ -205,7 +206,7 @@ const AdminDashboard = () => {
         try {
             const token = JSON.parse(localStorage.getItem('user')).token;
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            await axios.post('http://localhost:5000/api/messages', {
+            await axios.post(`${API_URL}/api/messages`, {
                 receiverId: selectedMessage.senderId._id,
                 receiverModel: 'User',
                 content: replyContent

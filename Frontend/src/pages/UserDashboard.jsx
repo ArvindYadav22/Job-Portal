@@ -2,6 +2,7 @@ import React, { useEffect, useState, useContext } from 'react';
 import axios from 'axios';
 import AuthContext from '../context/AuthContext';
 import './Dashboard.css';
+import API_URL from '../config/apiConfig';
 
 const UserDashboard = () => {
     const { user } = useContext(AuthContext);
@@ -24,7 +25,7 @@ const UserDashboard = () => {
         try {
             const token = JSON.parse(localStorage.getItem('user')).token;
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            const { data } = await axios.get('http://localhost:5000/api/applications/mine', config);
+            const { data } = await axios.get(`${API_URL}/api/applications/mine`, config);
             setApplications(data);
         } catch (error) {
             console.error(error);
@@ -35,7 +36,7 @@ const UserDashboard = () => {
         try {
             const token = JSON.parse(localStorage.getItem('user')).token;
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            const { data } = await axios.get('http://localhost:5000/api/messages', config);
+            const { data } = await axios.get(`${API_URL}/api/messages`, config);
             setMessages(data);
         } catch (error) {
             console.error(error);
@@ -46,7 +47,7 @@ const UserDashboard = () => {
         try {
             const token = JSON.parse(localStorage.getItem('user')).token;
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            const { data } = await axios.get('http://localhost:5000/api/messages/unread/count', config);
+            const { data } = await axios.get(`${API_URL}/api/messages/unread/count`, config);
             setUnreadCount(data.count);
         } catch (error) {
             console.error(error);
@@ -57,7 +58,7 @@ const UserDashboard = () => {
         try {
             const token = JSON.parse(localStorage.getItem('user')).token;
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            await axios.put('http://localhost:5000/api/messages/mark-read', {}, config);
+            await axios.put(`${API_URL}/api/messages/mark-read`, {}, config);
             setUnreadCount(0);
         } catch (error) {
             console.error(error);
@@ -86,7 +87,7 @@ const UserDashboard = () => {
         try {
             const token = JSON.parse(localStorage.getItem('user')).token;
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            await axios.post('http://localhost:5000/api/messages', {
+            await axios.post(`${API_URL}/api/messages`, {
                 receiverId: selectedMessage.senderId._id,
                 receiverModel: 'Admin',
                 content: replyContent

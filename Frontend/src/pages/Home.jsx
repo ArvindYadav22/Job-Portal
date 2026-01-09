@@ -6,6 +6,7 @@ import AuthContext from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import './Home.css';
 import { FaSync } from 'react-icons/fa';
+import API_URL from '../config/apiConfig';
 
 const Home = () => {
     const [businesses, setBusinesses] = useState([]);
@@ -51,11 +52,11 @@ const Home = () => {
         setLoading(true);
         try {
             // Fetch all businesses directly
-            const res = await axios.get('http://localhost:5000/api/businesses');
+            const res = await axios.get(`${API_URL}/api/businesses`);
             let allBusinesses = res.data;
 
             // For each business, try to find an associated job
-            const jobsRes = await axios.get('http://localhost:5000/api/jobs');
+            const jobsRes = await axios.get(`${API_URL}/api/jobs`);
             const allJobs = jobsRes.data;
 
             // Map businesses with their first job (if any)
@@ -162,7 +163,7 @@ const Home = () => {
             const config = { headers: { Authorization: `Bearer ${token}` } };
 
             // selectedBusinessId is actually holding the Job ID in this context
-            await axios.post('http://localhost:5000/api/applications', { jobId: selectedBusinessId }, config);
+            await axios.post(`${API_URL}/api/applications`, { jobId: selectedBusinessId }, config);
 
             // Close modal immediately and show toast
             setShowModal(false);
